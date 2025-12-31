@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  ip-lookup-api:
+    build: .
+    container_name: ip-lookup-api
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+    restart: unless-stopped
+    # 为 Chrome 提供足够的共享内存
+    shm_size: '2gb'
+    # 安全设置
+    security_opt:
+      - no-new-privileges:true

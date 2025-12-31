@@ -6,19 +6,17 @@ ENV PYTHONUNBUFFERED=1
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV DEBIAN_FRONTEND=noninteractive
 
-# 安装 Chrome 和必要的依赖
-RUN apt-get update && apt-get install -y \
-    wget \
-    gnupg \
-    unzip \
+# 安装 Chromium 和必要的依赖
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    chromium \
+    chromium-driver \
     fonts-wqy-zenhei \
     fonts-noto-cjk \
-    && wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | apt-key add - \
-    && echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google-chrome.list \
-    && apt-get update \
-    && apt-get install -y google-chrome-stable \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
+
+# 设置 Chrome 路径环境变量（DrissionPage 需要）
+ENV CHROME_PATH=/usr/bin/chromium
 
 # 创建工作目录
 WORKDIR /app

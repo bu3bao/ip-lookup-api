@@ -24,10 +24,19 @@ def get_browser():
         co = ChromiumOptions()
         co.headless(True)
         co.set_user_agent('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36')
+        
+        # Docker 环境下使用 Chromium 路径
+        chrome_path = os.environ.get('CHROME_PATH')
+        if chrome_path:
+            co.set_browser_path(chrome_path)
+        
         # Docker 环境下需要额外参数
         co.set_argument('--no-sandbox')
         co.set_argument('--disable-dev-shm-usage')
         co.set_argument('--disable-gpu')
+        co.set_argument('--disable-software-rasterizer')
+        co.set_argument('--disable-extensions')
+        
         browser_instance = ChromiumPage(co)
     return browser_instance
 
